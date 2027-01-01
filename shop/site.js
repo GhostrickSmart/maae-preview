@@ -1,11 +1,9 @@
 const P=JSON.parse(document.getElementById('product-data').textContent);
 const $=(s,r=document)=>r.querySelector(s),baht=n=>'฿'+n.toLocaleString('en-US');
-// เมนูมือถือ
 const mb=$('.menu'),nav=$('#nav'),setNav=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'ปิด':'เมนู'};
 mb.onclick=()=>setNav(!nav.classList.contains('open'));
 nav.onclick=e=>{if(e.target.closest('a'))setNav(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);mb.focus()}});
-// ตะกร้า เก็บไว้ในเครื่องของผู้ใช้ ส่งไปเซิร์ฟเวอร์ตอนกดยืนยันสั่งซื้อ
 let cart={};try{cart=JSON.parse(localStorage.getItem('maae-cart'))||{}}catch{}
 const dlg=$('#bag'),find=k=>{const[s,i]=k.split('|'),p=P.find(x=>x.slug===s);return p&&p.sizes[i]?{p,z:p.sizes[i]}:null};
 for(const k in cart)if(!find(k)||!(cart[k]>0))delete cart[k];

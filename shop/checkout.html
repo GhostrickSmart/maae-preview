@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>สั่งซื้อสินค้า | Maae Herbal</title>
-<meta name="description" content="กรอกที่อยู่จัดส่งและเลือกวิธีชำระเงิน">
-<!-- ฉบับร่าง: ลบ noindex ตอนเปิดเว็บจริง แล้วเพิ่ม canonical กับ hreflang ตามโดเมน -->
+<meta name="description" content="สรุปรายการสินค้าและวิธีสั่งซื้อกับมะแอ เฮอร์เบิล">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:locale" content="th_TH"><meta property="og:site_name" content="Maae Herbal">
-<meta property="og:title" content="สั่งซื้อสินค้า | Maae Herbal"><meta property="og:description" content="กรอกที่อยู่จัดส่งและเลือกวิธีชำระเงิน"><meta property="og:image" content="images/tamarind-essence.jpg">
+<meta property="og:title" content="สั่งซื้อสินค้า | Maae Herbal"><meta property="og:description" content="สรุปรายการสินค้าและวิธีสั่งซื้อกับมะแอ เฮอร์เบิล"><meta property="og:image" content="https://ghostricksmart.github.io/maae-preview/shop/images/tamarind-essence.jpg">
 <meta name="theme-color" content="#fcfaf5">
 <link rel="icon" href="images/logo-maae.png">
 <link rel="preload" href="fonts/Trirong-400-thai.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 
+<link rel="canonical" href="https://ghostricksmart.github.io/maae-preview/shop/checkout">
+<link rel="alternate" hreflang="th" href="https://ghostricksmart.github.io/maae-preview/shop/checkout">
+<link rel="alternate" hreflang="en" href="https://ghostricksmart.github.io/maae-preview/shop/en/checkout">
+<link rel="alternate" hreflang="zh-Hans" href="https://ghostricksmart.github.io/maae-preview/shop/zh/checkout">
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
-<div class="draft">ฉบับร่าง กรอบเส้นประคือจุดที่รอข้อมูลจากแบรนด์</div>
+<div class="langbar lang" role="group" aria-label="ภาษา"><a href="checkout" lang="th" hreflang="th" aria-current="true">ไทย</a><a href="en/checkout" lang="en" hreflang="en">English</a><a href="zh/checkout" lang="zh-Hans" hreflang="zh-Hans">中文</a></div>
 <header>
   <a class="brand" href="./" aria-label="Maae Herbal หน้าแรก"><img src="images/logo-maae.webp" width="520" height="306" alt=""><span>MAAE HERBAL</span></a>
   <nav id="nav" aria-label="เมนูหลัก">
@@ -26,40 +29,20 @@
     <a href="./#ingredients">ส่วนผสม</a>
     <a href="./#proof">มาตรฐานและรางวัล</a>
     <a href="#contact">ติดต่อ</a>
-    <div class="lang" role="group" aria-label="ภาษา">
-      <button type="button" aria-pressed="true">ไทย</button>
-      <button type="button" disabled title="กำลังเตรียมภาษาอังกฤษ" lang="en">EN</button>
-      <button type="button" disabled title="กำลังเตรียมภาษาจีน" lang="zh-Hans">中文</button>
-    </div>
+    <div class="lang" role="group" aria-label="ภาษา"><a href="checkout" lang="th" hreflang="th" aria-current="true">ไทย</a><a href="en/checkout" lang="en" hreflang="en">English</a><a href="zh/checkout" lang="zh-Hans" hreflang="zh-Hans">中文</a></div>
   </nav>
   <button class="bag" type="button">ตะกร้า <b>0</b></button>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">เมนู</button>
 </header>
 <main id="main">
-<div class="flow"><h1>สั่งซื้อสินค้า</h1><p class="testmode"><strong>โหมดทดสอบ</strong> ยังไม่มีการรับเงินจริง และยังไม่จัดส่งสินค้า</p>
-<div id="empty" class="state" hidden><p>ยังไม่มีสินค้าในตะกร้า</p><div class="btns"><a class="btn" href="./#products">ดูผลิตภัณฑ์</a><a class="btn alt" id="last" href="order" hidden>ดูออเดอร์ล่าสุด</a></div></div>
-<form id="checkout" class="split" novalidate hidden>
-<div>
-<p class="alert" id="form-e" role="alert" tabindex="-1" hidden></p>
-<section><h2>ที่อยู่จัดส่ง</h2><div class="fields">
-<div class="field f-name"><label for="name">ชื่อและนามสกุลผู้รับ</label><input id="name" name="name" aria-describedby="name-e" autocomplete="name" maxlength="100" required><p class="err" id="name-e"></p></div>
-<div class="field f-phone"><label for="phone">เบอร์โทร</label><input id="phone" name="phone" aria-describedby="phone-e" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required><small>ใช้ติดต่อเรื่องออเดอร์นี้</small><p class="err" id="phone-e"></p></div>
-<div class="field f-address"><label for="address">บ้านเลขที่ หมู่ ซอย ถนน</label><input id="address" name="address" aria-describedby="address-e" autocomplete="street-address" maxlength="200" required><p class="err" id="address-e"></p></div>
-<div class="field f-subdistrict"><label for="subdistrict">ตำบล / แขวง</label><input id="subdistrict" name="subdistrict" aria-describedby="subdistrict-e" autocomplete="address-level3" maxlength="80" required><p class="err" id="subdistrict-e"></p></div>
-<div class="field f-district"><label for="district">อำเภอ / เขต</label><input id="district" name="district" aria-describedby="district-e" autocomplete="address-level2" maxlength="80" required><p class="err" id="district-e"></p></div>
-<div class="field f-province"><label for="province">จังหวัด</label><select id="province" name="province" autocomplete="address-level1" aria-describedby="province-e" required><option value="">เลือกจังหวัด</option></select><p class="err" id="province-e"></p></div>
-<div class="field f-postcode"><label for="postcode">รหัสไปรษณีย์</label><input id="postcode" name="postcode" aria-describedby="postcode-e" inputmode="numeric" autocomplete="postal-code" maxlength="5" required><p class="err" id="postcode-e"></p></div>
-<div class="field f-note"><label for="note">หมายเหตุถึงร้าน (ไม่บังคับ)</label><input id="note" name="note" aria-describedby="note-e" maxlength="300"><p class="err" id="note-e"></p></div>
-</div></section>
-<section><h2 id="how">วิธีชำระเงิน</h2><div class="methods" role="radiogroup" aria-labelledby="how">
-<label><input type="radio" name="kind" value="qr" checked><span><strong>สแกน QR พร้อมเพย์</strong>จ่ายด้วยแอปธนาคารในหน้าถัดไป</span></label>
-<label><input type="radio" name="kind" value="link"><span><strong>บัตรเครดิต, WeChat Pay, Alipay หรือแอปธนาคาร</strong>ไปจ่ายต่อที่หน้าของ Beam ผู้ให้บริการชำระเงิน</span></label>
-</div></section>
-</div>
-<aside><h2>รายการสินค้า</h2><ul id="lines" class="lines"></ul><dl><div><dt>ค่าสินค้า</dt><dd id="c-sub"></dd></div><div><dt>ค่าจัดส่ง</dt><dd id="c-ship"></dd></div><div class="total"><dt>รวม</dt><dd class="price" id="c-total"></dd></div></dl>
-<p class="fine" id="c-free" hidden></p>
-<button class="btn" id="go">ยืนยันสั่งซื้อ</button><p class="fine">เราใช้ชื่อ เบอร์โทร และที่อยู่เพื่อจัดส่งและติดต่อเรื่องออเดอร์นี้ <span class="wait">รอนโยบายความเป็นส่วนตัว</span></p></aside>
-</form></div>
+<div class="flow"><h1>สั่งซื้อสินค้า</h1>
+<div id="empty" class="state" hidden><p>ยังไม่มีสินค้าในตะกร้า</p><div class="btns"><a class="btn" href="./#products">ดูผลิตภัณฑ์</a></div></div>
+<div id="order" class="split" hidden><div>
+<section><h2>ส่งรายการให้ร้าน</h2><p>คัดลอกรายการนี้ไปวางใน LINE หรือส่งทางอีเมล แล้วคุยเรื่องที่อยู่จัดส่งและการชำระเงินกับร้านได้โดยตรง</p>
+<pre id="text"></pre><div class="btns"><button class="btn" id="copy" type="button">คัดลอกรายการ</button><a class="btn alt" id="mail" href="mailto:maaeherbal@gmail.com">ส่งทางอีเมล</a></div><p class="fine" id="copied" role="status"></p>
+<ul class="ways"><li>LINE ค้นหาด้วยเบอร์ 064 965 6639</li><li><a href="tel:+66649656639">โทร 064 965 6639</a></li></ul></section>
+<section><h2>หรือซื้อผ่าน Shopee</h2><p>ร้านทางการของมะแอ จ่ายเงินและติดตามพัสดุในแอปได้</p><div class="btns"><a class="btn alt" href="https://shopee.co.th/maaeherbalofficial" target="_blank" rel="noopener">เปิดร้านบน Shopee</a></div></section>
+</div><aside><h2>รายการสินค้า</h2><ul id="lines" class="lines"></ul><dl><div><dt>ค่าสินค้า</dt><dd id="c-sub"></dd></div><div><dt>ค่าจัดส่งในไทย</dt><dd id="c-ship"></dd></div><div class="total"><dt>รวม</dt><dd class="price" id="c-total"></dd></div></dl><p class="fine" id="c-free" hidden></p></aside></div></div>
 </main>
 <footer id="contact">
   <div class="foot">
@@ -76,12 +59,12 @@
         <li>52 หมู่ 5 ต.แม่ฮ้อยเงิน อ.ดอยสะเก็ด จ.เชียงใหม่ 50220</li>
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=18.8059479,99.1581975" target="_blank" rel="noopener">เปิดแผนที่</a></li>
         <li><a href="https://shopee.co.th/maaeherbalofficial" target="_blank" rel="noopener">Shopee</a> &nbsp; <a href="https://www.facebook.com/profile.php?id=61587291005478" target="_blank" rel="noopener">Facebook</a></li>
-        <li><span class="wait">รอ LINE / WeChat</span></li>
+        <li>LINE ค้นหาด้วยเบอร์ 064 965 6639</li>
       </ul>
     </div>
     <div>
-      <h3>ข้อมูลการสั่งซื้อ</h3>
-      <ul><li><span class="wait">การจัดส่ง</span></li><li><span class="wait">การคืนสินค้า</span></li><li><span class="wait">ความเป็นส่วนตัว</span></li><li><span class="wait">ข้อกำหนดการใช้งาน</span></li></ul>
+      <h3>การสั่งซื้อ</h3>
+      <ul><li>ส่งในไทย ฿50 ส่งฟรีเมื่อซื้อครบ ฿1,500</li><li><a href="../oem/">รับผลิตสกินแคร์ OEM</a></li></ul>
     </div>
   </div>
   <div class="legal"><p>© 2027 Maae Herbal เลขทะเบียนนิติบุคคล 0505559001037</p>
@@ -98,9 +81,8 @@
     <p>หรือสั่งซื้อที่ <a href="https://shopee.co.th/maaeherbalofficial" target="_blank" rel="noopener">Shopee</a> หรือโทร <a href="tel:+66649656639">064 965 6639</a></p>
   </div>
 </dialog>
-<script type="application/json" id="product-data">[{"slug":"tamarind-hydrating-essence","th":"น้ำตบมะขาม","sizes":[{"name":"120 มล.","price":1850},{"name":"30 มล.","price":650}],"img":"images/tamarind-essence.webp"},{"slug":"tea-rose-cleansing-water","th":"คลีนซิ่งวอเตอร์กุหลาบ","sizes":[],"img":"images/tea-rose-cleansing.webp"},{"slug":"silky-hair-coat","th":"ซิลกี้ แฮร์โค้ต","sizes":[{"name":"50 มล.","price":245}],"img":"images/silky-hair-coat.webp"},{"slug":"gac-fruit-facial-soap","th":"สบู่ฟักข้าว","sizes":[],"img":"images/gac-soap.webp"},{"slug":"body-lotion","th":"โลชั่นบำรุงผิวกาย","sizes":[{"name":"","price":299}]},{"slug":"herbal-soap","th":"สบู่สมุนไพร","sizes":[{"name":"","price":120}]}]</script>
-<script src="team.js"></script>
+<script type="application/json" id="product-data">[{"slug":"tamarind-hydrating-essence","th":"น้ำตบมะขาม","sizes":[{"name":"120 มล.","price":1850},{"name":"30 มล.","price":650}],"img":"images/tamarind-essence.webp","en":"Tamarind Hydrating Essence"},{"slug":"tea-rose-cleansing-water","th":"คลีนซิ่งวอเตอร์กุหลาบ","sizes":[],"img":"images/tea-rose-cleansing.webp","en":"Tea Rose Cleansing Water"},{"slug":"silky-hair-coat","th":"ซิลกี้ แฮร์โค้ต","sizes":[{"name":"50 มล.","price":245}],"img":"images/silky-hair-coat.webp","en":"Silky Hair Coat"},{"slug":"gac-fruit-facial-soap","th":"สบู่ฟักข้าว","sizes":[],"img":"images/gac-soap.webp","en":"Gac Fruit Facial Soap"},{"slug":"body-lotion","th":"โลชั่นบำรุงผิวกาย","sizes":[{"name":"","price":299}],"en":"Body Lotion"},{"slug":"herbal-soap","th":"สบู่สมุนไพร","sizes":[{"name":"","price":120}],"en":"Herbal Soap"}]</script>
 <script src="site.js"></script>
-<script src="checkout.js"></script>
+<script src="order.js"></script>
 </body>
 </html>

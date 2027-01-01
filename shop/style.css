@@ -5,7 +5,7 @@
   --pad:clamp(1.35rem,6vw,6.5rem);
   --head:"Gilda Display","Trirong","Noto Serif Thai",serif;
   --body:"Anuphan","Noto Sans Thai","Leelawadee UI",sans-serif;
-  /* ลายขอพื้นเมืองแบบเรขาคณิต ใช้เป็นแถบคั่น */
+  
   --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' fill='none' stroke='%238b735c' stroke-width='1.2'%3E%3Cpath d='M0 12 12 0 24 12 12 24ZM24 12 36 0 48 12 36 24ZM6 12l6-6 6 6-6 6ZM30 12l6-6 6 6-6 6Z'/%3E%3Cpath d='M12 10l2 2-2 2-2-2ZM36 10l2 2-2 2-2-2Z' fill='%238b735c' stroke='none'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
@@ -61,7 +61,7 @@ nav a{text-decoration:none;padding:.5rem 0;white-space:nowrap}nav a:hover{text-d
 .hero p{max-width:32ch}
 .hero .en{color:var(--brown-dk);font-size:clamp(1.35rem,2vw,1.8rem)}
 
-/* ผ้าลินิน: ใช้เฉพาะพื้นครีมและเบจ */
+
 .story,.herbs,.reviews,.more{background-image:url(images/linen.webp);background-size:256px}
 .story{background-color:var(--cream);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2.5rem,7vw,7.5rem);align-items:center;padding-left:0}
 .story img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
@@ -159,7 +159,7 @@ dialog::backdrop{background:#1c2e2599}
 .bag-end .sum{display:flex;justify-content:space-between;align-items:baseline}
 .bag-end p{font-size:1rem}
 
-/* หน้าสั่งซื้อและหน้าออเดอร์ */
+
 .flow{padding:clamp(2rem,4vw,3.5rem) var(--pad) clamp(4rem,8vw,7rem)}
 .flow h1{font-size:clamp(2rem,3.4vw,3rem);color:var(--forest)}
 .flow h2{font-size:1.55rem;margin-bottom:1rem}
@@ -219,3 +219,12 @@ aside{background:var(--cream);padding:clamp(1.3rem,2.5vw,2rem);position:sticky;t
 }
 @media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.lang a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .55rem;border:0;text-decoration:none;white-space:nowrap}.lang a:hover,.lang [aria-current]{text-decoration:underline;text-underline-offset:.4em}.lang [aria-current]{font-weight:600}
+.langbar{display:none;background:var(--forest);color:var(--on-dark);padding:0 calc(var(--pad) - .55rem);font-size:1rem}.langbar :focus-visible{outline-color:var(--cream);outline-offset:-4px}
+.askprice{display:inline-flex;align-items:center;min-height:44px;color:var(--brown-dk)}.askbtns{margin-top:1.2rem}
+pre{margin:1.3rem 0;padding:1.1rem 1.2rem;font:inherit;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid var(--rule)}#order{margin-top:2rem}#order section>p+.btns{margin-top:1.1rem}#order .fine:empty{display:none}.ing li{white-space:normal}.ways{margin-top:1.2rem}.ways li{padding:.2rem 0}
+:root:lang(en) body{line-height:1.7}:root:lang(en) :is(h1,h2,h3){line-height:1.22}:root:lang(en) .hero h1{line-height:1.12;font-size:clamp(2.7rem,5.2vw,5rem)}:root:lang(en) h2+p:not(.en){margin-top:1.2rem}:root:lang(en) h3+p{margin-top:.45rem}:root:lang(en) .hero p{max-width:38ch}
+:root:lang(zh){--head:"Gilda Display","Trirong","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","Microsoft YaHei Light","Microsoft YaHei",serif;--body:"Anuphan","PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif}
+:root:lang(zh) p{max-width:38em}:root:lang(zh) .hero p{max-width:23em}
+@media(max-width:1180px){.langbar{display:flex}nav .lang{display:none}}

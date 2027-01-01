@@ -5,8 +5,6 @@ const setNav = on => { nav.classList.toggle('open', on); menu.setAttribute('aria
 menu.onclick = () => setNav(!nav.classList.contains('open'));
 nav.onclick = e => { if (e.target.closest('a')) setNav(false); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); menu.focus(); } });
-
-// ใส่ชื่อแบรนด์ลงบนฉลาก ชื่อยาวแบ่งสองบรรทัดตรงช่วงคำ แล้วย่อให้พอดีป้าย
 function words(s) {
   try { return [...new Intl.Segmenter('th', { granularity: 'word' }).segment(s)].map(x => x.segment); }
   catch { return s.split(' ').map(x => x + ' '); }
@@ -51,25 +49,15 @@ if (q) {
   q.brand.value = keep.get('brand'); q.type.value = keep.get('type'); if (q.type.selectedIndex < 0) q.type.value = '';
   const NEED = { name: 'กรอกชื่อผู้ติดต่อ', reach: 'กรอกเบอร์โทรหรือ LINE ID เพื่อให้ติดต่อกลับได้', type: 'เลือกประเภทสินค้า ถ้ายังไม่แน่ใจเลือก "อื่นๆ" ได้' };
   const mark = (el, msg) => { $(`#${el.id}-e`).textContent = msg; if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
-  // กดส่งซ้ำด้วยข้อมูลเดิมได้คำขอเดิม แก้ข้อมูลเมื่อไหร่นับเป็นคำขอใหม่
-  let key = crypto.randomUUID(), busy = false; const send = $('#send');
-  q.addEventListener('input', e => { key = crypto.randomUUID(); if (e.target.getAttribute('aria-invalid')) mark(e.target, ''); });
-  q.onsubmit = async e => {
-    e.preventDefault(); if (busy) return; let first;
+    q.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid')) mark(e.target, ''); });
+  q.onsubmit = e => {
+    e.preventDefault(); let first;
     for (const k in NEED) { const el = q.elements[k], bad = !el.value.trim(); mark(el, bad ? NEED[k] : ''); if (bad) first ||= el; }
     if (first) return first.focus();
     const v = k => q.elements[k].value.trim(), rows = [['ชื่อผู้ติดต่อ', v('name')], ['ติดต่อกลับ', v('reach')], ['แบรนด์', v('brand') || 'ยังไม่มี'], ['สินค้า', q.type.selectedOptions[0].text], ['จำนวนต่อรอบ', v('qty')], ['สูตร', v('formula')], ...(v('more') ? [['รายละเอียด', v('more')]] : [])];
     const text = 'สนใจให้ผลิตสกินแคร์\n\n' + rows.map(r => r.join(': ')).join('\n');
     $('#text').textContent = text; $('#mail').href = `mailto:maaeherbal@gmail.com?subject=${encodeURIComponent('ขอใบเสนอราคา ' + q.type.selectedOptions[0].text)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
-    busy = true; send.textContent = 'กำลังส่ง'; send.setAttribute('aria-disabled', 'true');
-    let r, d = {}; const body = { clientKey: key }; for (const k of ['name', 'reach', 'brand', 'type', 'qty', 'formula', 'more']) body[k] = v(k);
-    try { r = await fetch('../api/quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(12000) }); d = await r.json(); } catch {}
-    busy = false; send.textContent = 'ส่งคำขอ'; send.removeAttribute('aria-disabled');
-    if (d.fields) { for (const k in d.fields) if ($(`#${k}-e`)) { mark(q.elements[k], d.fields[k]); first ||= q.elements[k]; } if (first) return first.focus(); }
-    const ok = r?.status === 201 && d.no;
-    $('#done-h').textContent = ok ? 'ได้รับคำขอแล้ว' : 'หน้านี้ทำไว้ให้ทีมดู';
-    $('#done-p').textContent = ok ? `เลขที่คำขอ ${d.no} ทีมจะติดต่อกลับทางที่คุณให้ไว้` : (r?.status === 429 ? 'ส่งหลายครั้งเกินไป รอสักครู่แล้วลองใหม่' : 'คำขอนี้ยังไม่ได้ส่งไปไหน ตอนเปิดจริงจะเข้าหลังบ้านและได้เลขที่คำขอ');
-    $('#done-b').hidden = !!ok;
+    $('#done-h').textContent = 'ข้อความพร้อมส่งแล้ว'; $('#done-p').textContent = 'เปิดในอีเมล หรือคัดลอกไปวางใน LINE แล้วกดส่งให้เรา';
     $('#copied').textContent = ''; $('#empty').hidden = true; $('#done').hidden = false; $('#done').focus(); $('#done').scrollIntoView({ block: 'nearest' });
   };
   $('#copy').onclick = async () => { try { await navigator.clipboard.writeText($('#text').textContent); $('#copied').textContent = 'คัดลอกแล้ว นำไปวางใน LINE หรือ Facebook ได้เลย'; } catch { getSelection().selectAllChildren($('#text')); $('#copied').textContent = 'คัดลอกอัตโนมัติไม่ได้ เลือกข้อความไว้ให้แล้ว กดคัดลอกเองได้เลย'; } };
